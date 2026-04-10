@@ -1,0 +1,5 @@
+{
+  "name": "Neon Rhythm Snake",
+  "description": "A retro-futuristic Snake game integrated with a neon-themed music player.",
+  "requestFramePermissions": []
+}

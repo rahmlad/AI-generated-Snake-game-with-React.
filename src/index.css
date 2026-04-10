@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", monospace;
+  --font-display: "Press Start 2P", cursive;
+  
+  --color-cyan-400: #00ffff;
+  --color-magenta-500: #ff00ff;
+  --color-bg-dark: #050505;
+
+  @keyframes glitch-anim {
+    0% { clip: rect(42px, 9999px, 44px, 0); transform: skew(0.5deg); }
+    5% { clip: rect(12px, 9999px, 59px, 0); transform: skew(0.5deg); }
+    10% { clip: rect(48px, 9999px, 29px, 0); transform: skew(0.5deg); }
+    15% { clip: rect(42px, 9999px, 73px, 0); transform: skew(0.5deg); }
+    20% { clip: rect(63px, 9999px, 27px, 0); transform: skew(0.5deg); }
+    25% { clip: rect(34px, 9999px, 55px, 0); transform: skew(0.5deg); }
+    30% { clip: rect(86px, 9999px, 73px, 0); transform: skew(0.5deg); }
+    35% { clip: rect(20px, 9999px, 20px, 0); transform: skew(0.5deg); }
+    40% { clip: rect(26px, 9999px, 60px, 0); transform: skew(0.5deg); }
+    45% { clip: rect(25px, 9999px, 66px, 0); transform: skew(0.5deg); }
+    50% { clip: rect(57px, 9999px, 98px, 0); transform: skew(0.5deg); }
+    55% { clip: rect(5px, 9999px, 46px, 0); transform: skew(0.5deg); }
+    60% { clip: rect(82px, 9999px, 31px, 0); transform: skew(0.5deg); }
+    65% { clip: rect(54px, 9999px, 27px, 0); transform: skew(0.5deg); }
+    70% { clip: rect(28px, 9999px, 99px, 0); transform: skew(0.5deg); }
+    75% { clip: rect(45px, 9999px, 69px, 0); transform: skew(0.5deg); }
+    80% { clip: rect(23px, 9999px, 85px, 0); transform: skew(0.5deg); }
+    85% { clip: rect(54px, 9999px, 84px, 0); transform: skew(0.5deg); }
+    90% { clip: rect(45px, 9999px, 47px, 0); transform: skew(0.5deg); }
+    95% { clip: rect(37px, 9999px, 20px, 0); transform: skew(0.5deg); }
+    100% { clip: rect(4px, 9999px, 91px, 0); transform: skew(0.5deg); }
+  }
+
+  @keyframes noise {
+    0% { transform: translate(0,0) }
+    10% { transform: translate(-5%,-5%) }
+    20% { transform: translate(-10%,5%) }
+    30% { transform: translate(5%,-10%) }
+    40% { transform: translate(-5%,15%) }
+    50% { transform: translate(-10%,5%) }
+    60% { transform: translate(15%,0) }
+    70% { transform: translate(0,10%) }
+    80% { transform: translate(-15%,0) }
+    90% { transform: translate(10%,5%) }
+    100% { transform: translate(5%,0) }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+.glitch-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitch-container::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-dark);
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+  text-shadow: -2px 0 var(--color-cyan-400);
+}
+
+.glitch-container::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-dark);
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+  text-shadow: 2px 0 var(--color-magenta-500);
+}
+
+.noise-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat;
+  animation: noise .2s infinite;
+  opacity: .05;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  5% { opacity: 0.95; }
+  10% { opacity: 0.9; }
+  15% { opacity: 0.93; }
+  20% { opacity: 0.98; }
+  25% { opacity: 0.95; }
+  30% { opacity: 0.92; }
+  35% { opacity: 0.99; }
+  40% { opacity: 0.96; }
+  45% { opacity: 0.94; }
+  50% { opacity: 0.91; }
+  55% { opacity: 0.93; }
+  60% { opacity: 0.97; }
+  65% { opacity: 0.95; }
+  70% { opacity: 0.98; }
+  75% { opacity: 0.94; }
+  80% { opacity: 0.99; }
+  85% { opacity: 0.96; }
+  90% { opacity: 0.92; }
+  95% { opacity: 0.95; }
+  100% { opacity: 0.97; }
+}
